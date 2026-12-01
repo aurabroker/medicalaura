@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { WierszUzytkownika } from "@/components/WierszUzytkownika";
 import type { CzlonekMed } from "@/lib/types";
+import { komunikatBledu } from "@/lib/bledy";
 
 export const metadata = { title: "Administracja — MEDICALAURA" };
 
@@ -46,7 +47,7 @@ export default async function StronaAdmina() {
 
       {error ? (
         <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
-          Błąd odczytu: {error.message}
+          {komunikatBledu(error, "Nie udało się wczytać listy użytkowników.")}
         </p>
       ) : (
         <div className="custom-scroll overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">

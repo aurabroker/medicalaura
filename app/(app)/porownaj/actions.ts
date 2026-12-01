@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { komunikatBledu } from "@/lib/bledy";
 
 /**
  * Pozycja zakresu w zestawieniu: jedna nazwa świadczenia i informacja,
@@ -63,7 +64,9 @@ export async function pobierzZakres(idPakietow: number[]): Promise<Zakres> {
   ]);
 
   const blad = spec.error ?? bad.error ?? dod.error;
-  if (blad) return { ...pusty, blad: blad.message };
+  if (blad) {
+    return { ...pusty, blad: komunikatBledu(blad, "Nie udało się pobrać zakresu pakietów.") };
+  }
 
   const jako = (
     wiersze: Record<string, unknown>[] | null,

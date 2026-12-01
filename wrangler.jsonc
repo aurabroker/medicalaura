@@ -9,6 +9,9 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  // Adresy podglądu wyłączone: pod nimi zostawały uruchamialne stare wersje
+  // kodu. Bez tego wpisu kolejny deploy włączyłby je z powrotem.
+  "preview_urls": false,
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://kukvgsjrmrqtzhkszzum.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_MIr6swJYHmBbAQU8joomhA_cTsbkCuG"

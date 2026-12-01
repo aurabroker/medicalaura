@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { OPCJE_CIASTECZEK } from "./ciasteczka";
 
 type CiasteczkaDoUstawienia = {
   name: string;
@@ -23,6 +24,7 @@ export async function updateSession(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: OPCJE_CIASTECZEK,
       cookies: {
         getAll() {
           return request.cookies.getAll();

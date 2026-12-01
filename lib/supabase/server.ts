@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { OPCJE_CIASTECZEK } from "./ciasteczka";
 
 type CiasteczkaDoUstawienia = {
   name: string;
@@ -9,8 +10,8 @@ type CiasteczkaDoUstawienia = {
 
 /**
  * Klient Supabase dla Server Components, Server Actions i Route Handlers.
- * Sesja żyje w ciasteczkach httpOnly — nie w localStorage, więc jest
- * nieosiągalna dla JavaScriptu w przeglądarce (odporność na XSS).
+ * Sesja żyje w ciasteczkach HttpOnly (patrz ciasteczka.ts) — nie w
+ * localStorage, więc jest nieosiągalna dla JavaScriptu w przeglądarce.
  */
 export async function createClient() {
   const cookieStore = await cookies();
@@ -19,6 +20,7 @@ export async function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: OPCJE_CIASTECZEK,
       cookies: {
         getAll() {
           return cookieStore.getAll();

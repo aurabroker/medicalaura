@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { komunikatBledu } from "@/lib/bledy";
 
 export const metadata = { title: "Baza placówek — MEDICALAURA" };
 
@@ -67,7 +68,7 @@ export default async function StronaPlacowek({
 
       {error ? (
         <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
-          Błąd odczytu: {error.message}
+          {komunikatBledu(error, "Nie udało się wczytać placówek.")}
         </p>
       ) : (
         <div className="custom-scroll overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">

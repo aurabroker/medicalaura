@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { komunikatBleduAdmina } from "@/lib/bledy";
 
 const schemat = z.object({
   userId: z.string().uuid(),
@@ -36,7 +37,7 @@ export async function ustawDostep(dane: z.input<typeof schemat>): Promise<StanAk
   });
 
   if (error) {
-    return { blad: error.message };
+    return { blad: komunikatBleduAdmina(error) };
   }
 
   revalidatePath("/admin");

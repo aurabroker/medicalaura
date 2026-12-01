@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { bezpiecznyPowrot } from "@/lib/powrot";
 
 const schemat = z.object({
   email: z.string().email("Nieprawidłowy adres e-mail."),
@@ -39,7 +40,7 @@ export async function zaloguj(
     return { blad: "Nieprawidłowy e-mail lub hasło." };
   }
 
-  const cel = dane.data.powrot?.startsWith("/") ? dane.data.powrot : "/porownaj";
+  const cel = bezpiecznyPowrot(dane.data.powrot);
   revalidatePath("/", "layout");
   redirect(cel);
 }

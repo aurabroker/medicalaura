@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { Porownywarka } from "@/components/Porownywarka";
 import type { Dostawca, PakietZDostawca } from "@/lib/types";
+import { komunikatBledu } from "@/lib/bledy";
 
 export const metadata = { title: "Porównaj pakiety — MEDICALAURA" };
 
@@ -44,10 +45,7 @@ export default async function StronaPorownania() {
   if (bladDostawcow || bladPakietow) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm font-semibold text-red-700">
-        Nie udało się wczytać danych z bazy.
-        {bladDostawcow?.message || bladPakietow?.message
-          ? ` (${bladDostawcow?.message ?? bladPakietow?.message})`
-          : ""}
+        {komunikatBledu(bladDostawcow ?? bladPakietow, "Nie udało się wczytać danych z bazy.")}
       </div>
     );
   }
