@@ -12,6 +12,10 @@
   // Adresy podglądu wyłączone: pod nimi zostawały uruchamialne stare wersje
   // kodu. Bez tego wpisu kolejny deploy włączyłby je z powrotem.
   "preview_urls": false,
+  // Aplikacja wyłączona (offline) 2.12.2026 na polecenie właściciela. Bez tego wpisu
+  // każde wdrożenie z tej gałęzi (Workers Builds wdraża każdą wypchniętą gałąź)
+  // włączyłoby z powrotem publiczny adres *.workers.dev. Worker nie ma innych tras.
+  "workers_dev": false,
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://kukvgsjrmrqtzhkszzum.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_MIr6swJYHmBbAQU8joomhA_cTsbkCuG"
